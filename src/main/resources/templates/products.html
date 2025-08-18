@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>QuickCart - Product List</title>
+	<link rel="stylesheet" href="/css/viewproduct.css">
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/utility.css">
+	<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<style>
+		.dropdown-item {
+			margin-left: 9px;
+		}
+
+		.price {
+			font-size: 1.1rem;
+			font-weight: bold;
+			color: #28a745;
+		}
+
+		.preprice {
+			text-decoration: line-through;
+			
+			color: #888;
+			margin-left: 0.2rem;
+			font-size: 1rem;
+		}
+
+		.disprice {
+			color: #d9534f;
+			margin-left: 0.5rem;
+			font-size: 1rem;
+		}
+	</style>
+
+</head>
+
+<body>
+	<div class="announcement-nav-bar">
+		<div class="marqueeee">
+
+
+
+			<div>🛍️ PRODUCTS STARTING @ JUST ₹29/-</div>
+			<div>🚚 FREE SHIPPING ON ORDERS ABOVE ₹495/-</div>
+			<div>💰 COD AVAILABLE ON ORDERS ABOVE ₹299/-</div>
+			<div>🔄 EASY RETURN POLICY</div>
+
+		</div>
+	</div>
+	<header class="fixedheader">
+		<div class="header flex color-white item-center">
+			<div class="logo">
+				<a href="/"><img class="logo-img cursor" src="img/logo.png" alt=""></a>
+			</div>
+			<div class="search">
+				<form action="search" method="get" class="flex items-center">
+					<input class="search-box" type="search" name="ch" placeholder="Type and discover amazing finds!"
+						required>
+					<button class="btn-search cursor" type="submit">
+						<img src="svg/search.svg" alt="Search">
+					</button>
+				</form>
+			</div>
+			<div class="cart-btn btn">
+				<button class="btnn" onclick="window.location.href='/user/cart';"> <img class="invert"
+						src="svg/cart.svg" alt="">Cart [[${countCart}]]</button>
+			</div>
+
+
+
+
+			<div class="login-btn">
+				<th:block th:if="${user != null}">
+					<div class="dropdown">
+						<button class="dropdown-toggle">Hello, [[${user.name}]] ▾</button>
+						<div class="dropdown-menu">
+
+							<a class="dropdown-item" th:if="${user.role == 'ROLE_USER'}" href="/user/user-orders">My
+								Orders</a>
+							<a class="dropdown-item" href="/logout">Logout</a>
+						</div>
+					</div>
+				</th:block>
+
+				<th:block th:if="${user == null}">
+					<div class="auth-buttons">
+						<button class="signup-btn btnn" onclick="window.location.href='/register';">Sign up</button>
+						<button class="btnn" onclick="window.location.href='/signin';">Login</button>
+
+					</div>
+				</th:block>
+			</div>
+		</div>
+	</header>
+
+	<section class="product-section">
+		<div class="container bg-white">
+			<h2 class="section-heading">
+				<th:block th:if="${not #lists.isEmpty(products) and products[0].category != null}">
+					[[${products[0].category}]]
+				</th:block>
+				<th:block th:unless="${not #lists.isEmpty(products) and products[0].category != null}"
+					class="alert alert-warning text-center my-4">
+					No products found matching your search.
+				</th:block>
+			</h2>
+
+
+			<div class="product-grid">
+				<div class="product-card" th:each="p : ${products}" th:attr="data-href='/product/' + ${p.id}">
+					<img th:src="@{'/img/product_img/' + ${p.image}}" th:alt="${p.title}" class="product-img">
+
+					<div class="product-content">
+						<h3 class="product-title">[[${p.title}]]</h3>
+						<p class="price">
+							<span th:if="${p.discount == 0}">
+								₹[[${p.price}]]
+							</span>
+							<span th:unless="${p.discount == 0}">
+								₹[[${p.discountprice.intValue()}]]
+								<span class="preprice">₹[[${p.price.intValue()}]]</span>
+								<span class="disprice">[[${p.discount}]]% off</span>
+							</span>
+						</p>
+					
+						
+						
+					</div>
+				</div>
+			</div>
+
+
+		</div>
+	</section>
+
+
+	<footer class="footer color-white">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h3>About Us</h3>
+				<p>QuickCart is your one-stop online shopping platform offering quality products at affordable prices.
+				</p>
+			</div>
+			<div class="footer-section">
+				<h3>Customer Service</h3>
+				<ul>
+					<li><a href="/contactus">Contact Us</a></li>
+					<li><a href="/faqs">FAQs</a></li>
+					<li><a href="/returnpolicy">Return Policy</a></li>
+					<li><a href="/termsandcondition">Terms & Conditions</a></li>
+					<li><a href="/admin/">Admin Dashboard</a></li>
+
+				</ul>
+			</div>
+			<div class="footer-section">
+				<h3>Follow Us</h3>
+				<div class="social-icons">
+					<a href="#"><img src="svg/facebook.svg" alt="Facebook"></a>
+					<a href="#"><img src="svg/twitter.svg" alt="Twitter"></a>
+					<a href="#"><img src="svg/instagram.svg" alt="Instagram"></a>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2025 QuickCart. All rights reserved.</p>
+		</div>
+	</footer>
+	
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				document.querySelectorAll(".product-card").forEach(card => {
+					card.addEventListener("click", function (e) {
+						// Avoid triggering the link if clicking on a button inside the card
+						if (!e.target.closest(".btn") && !e.target.closest(".btn-cart")) {
+							window.location.href = this.getAttribute("data-href");
+						}
+					});
+				});
+			});
+		</script>
+	
+</body>
+
+</html>

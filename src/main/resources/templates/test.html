@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	>
+<head>
+<meta charset="ISO-8859-1">
+<title>Insert title here</title>
+
+	
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/utility.css">
+</head>
+<body>
+	<div class="announcement-bar">
+		       <div class="marquee">
+		         
+		             
+		          
+		               <div>🛍️ PRODUCTS STARTING @ JUST ₹29/-</div>
+		               <div>🚚 FREE SHIPPING ON ORDERS ABOVE ₹495/-</div>
+		               <div>💰 COD AVAILABLE ON ORDERS ABOVE ₹299/-</div>
+		               <div>🔄 EASY RETURN POLICY</div>
+		         
+		       </div>
+		   </div>
+		<header class="fixedheader">
+		       <div class="header flex bg-white item-center">
+		           <div class="logo">
+		               <a href="homeindex.jsp"><img class="logo-img cursor" src="img/logo.png" alt=""></a>
+		           </div>
+		           <div class="search">
+		               <button class="btn-search flex item-center search-box cursor">
+		                   <img src="/svg/search.svg" alt="">
+		                   <input class="search-box" type="search" placeholder="Type and discover amazing finds!">
+		               </button>
+		           </div>
+				   <div class="cart-btn btn">
+				                <button class="btn" onclick="window.location.href='user/cart';"> <img class="invert"src="/svg/cart.svg" alt="">Cart ([[${countCart}]])</button> 
+				             </div>
+				
+					
+					
+					 
+		           <div class="login-btn">
+				<ul class="flex">
+		               <th:block th:if="${user==null}">   
+					 <button class="signup-btn btn" onclick="window.location.href='/register';">Sign up</button> 
+		                   <button class="btn" onclick="window.location.href='/signin';">Login</button>
+						</th:block>
+						<th:block th:if="${user!=null}">
+							<li>[[${user.name}]]</li>
+								<li><a class="dropdown-item" href="/logout">Logout</a></li>
+						</th:block>
+						</ul>
+						
+		           </div>
+		       </div>
+		   </header>
+	
+	<footer class="footer bg-white">
+	    <div class="footer-container">
+	        <div class="footer-section">
+	            <h4>About Us</h4>
+	            <p>QuickCart is your one-stop online shopping platform offering quality products at affordable prices.</p>
+	        </div>
+	        <div class="footer-section">
+	            <h4>Customer Service</h4>
+	            <ul>
+	                <li><a href="/contactus">Contact Us</a></li>
+	                <li><a href="FAQs.jsp">FAQs</a></li>
+	                <li><a href="returnpolicy.jsp">Return Policy</a></li>
+	                <li><a href="tandc.jsp">Terms & Conditions</a></li>
+	                <li><a href="admin.jsp">Admin Dashboard</a></li>
+	            </ul>
+	        </div>
+	        <div class="footer-section">
+	            <h3>Follow Us</h3>
+	            <div class="social-icons">
+	                <a href="#"><img src="svg/facebook.svg" alt="Facebook"></a>
+	                <a href="#"><img src="svg/twitter.svg" alt="Twitter"></a>
+	                <a href="#"><img src="svg/instagram.svg" alt="Instagram"></a>
+	            </div>
+	        </div>
+	    </div>
+	    <div class="footer-bottom">
+	        <p>&copy; 2025 QuickCart. All rights reserved.</p>
+	    </div>
+	</footer>
+</body>
+</html>

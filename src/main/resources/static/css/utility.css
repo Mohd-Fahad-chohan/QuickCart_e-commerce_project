@@ -1,0 +1,43 @@
+@charset "UTF-8";
+
+.flex{
+    display: flex;
+}
+
+.justify-center{
+    justify-content: center;
+}
+
+.item-center{
+    align-items: center;
+}
+
+.color-white{
+    background-color: white;
+}
+
+
+.cursor{
+    cursor:pointer;
+}
+
+.btnn{
+    border:none;
+    padding: 10px;
+    font-size:16px;
+    border-radius: 15px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btnn:hover {
+    font-size: 17px;
+    transform: scale(1); /* Slightly enlarges the button */
+}
+
+.invert{
+    filter:invert(1);
+}
+
+ul{
+    list-style-type: none;
+}

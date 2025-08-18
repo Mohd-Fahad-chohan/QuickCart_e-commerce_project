@@ -1,0 +1,70 @@
+
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+	>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQs - QuickCart</title>
+   
+	<link rel="stylesheet" href="css/faq.css">
+</head>
+<body>
+<section>
+    <div class="container">
+        <h2>Frequently Asked Questions (FAQs)</h2>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q1')">1. What is QuickCart?</div>
+            <div class="answer" id="q1">QuickCart is an eCommerce platform offering products at unique price points such as ₹99, ₹49, ₹999, etc.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q2')">2. How do I place an order?</div>
+            <div class="answer" id="q2">To place an order, browse the products, add items to your cart, and proceed to checkout with your preferred payment method.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q3')">3. What payment methods are accepted?</div>
+            <div class="answer" id="q3">We accept Credit/Debit cards, UPI, Net Banking, and Cash on Delivery (COD).</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q4')">4. Can I return a product?</div>
+            <div class="answer" id="q4">Yes, products can be returned within 7 days of delivery if they meet our <a href="returnpolicy.jsp">Return Policy</a> guidelines.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q5')">5. How long does it take to receive a refund?</div>
+            <div class="answer" id="q5">Refunds are processed within 5-7 business days after the returned item is received and verified.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q6')">6. How do I track my order?</div>
+            <div class="answer" id="q6">You can track your order by logging into your account and visiting the <strong>My Orders</strong> section.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q7')">7. What if I receive a damaged product?</div>
+            <div class="answer" id="q7">If you receive a damaged product, please contact our <a href="contact.jsp">Customer Support</a> within 48 hours for a replacement or refund.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q8')">8. How can I cancel my order?</div>
+            <div class="answer" id="q8">Orders can be canceled before they are shipped. Go to <strong>My Orders</strong> and click <strong>Cancel Order</strong>.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q9')">9. Do you offer international shipping?</div>
+            <div class="answer" id="q9">Currently, we only ship within India. International shipping may be available in the future.</div>
+        </div>
+
+        <div class="faq-item">
+            <div class="question" onclick="toggleAnswer('q10')">10. How can I contact customer support?</div>
+            <div class="answer" id="q10">You can contact us through our <a href="contact.jsp">Contact Us</a> page or email support@quickcart.com.</div>
+        </div>
+
+    </div>
+	</section>
+</body>
+</html>

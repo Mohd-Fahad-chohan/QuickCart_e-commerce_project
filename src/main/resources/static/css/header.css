@@ -1,0 +1,166 @@
+@charset "UTF-8";
+.logo-img{
+    width: 200px;
+    height: 60px;
+}
+.fixedheader{
+	position:sticky;
+	top:0px;
+	z-index:1000;
+	
+	   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+.header{
+    gap: 28px;
+    width:100%;
+   
+   
+}
+
+.search-box{
+    height: 42px;
+    width:350px;
+    /* border:0.4px solid rgb(119, 117, 117); */
+    /* border-radius: 7px; */
+    border:none;
+    outline:none;
+}
+
+.rad{
+	border-radius: 8px;
+}
+/* .search{
+    border:2px solid black;
+} */
+.btn-search{         /*search box ke bahar button tag ka istmal kiya gya h ye search bowx */
+    border:none;
+    outline: none;
+    border-radius: 7px;
+}
+.search-box{
+    background-color: rgb(225 234 241);
+}
+
+
+
+.login-btn{
+    position:absolute;
+    right: 45px;
+ 
+}
+
+.signup-btn{
+    margin-right: 30px;
+}
+
+.cart-btn .btn-nav .cart-icon{
+    margin-right: 10px;
+}
+
+
+
+
+.flex{
+    display: flex;
+}
+
+.justify-center{
+    justify-content: center;
+}
+
+.item-center{
+    align-items: center;
+}
+
+.bg-white{
+    background-color: white;
+}
+
+
+.cursor{
+    cursor:pointer;
+}
+
+.btn-nav{
+    border:none;
+    padding: 10px;
+    font-size:16px;
+    border-radius: 15px;
+    transition: all 0.3s ease-in-out;
+}
+
+.btn-nav:hover {
+    font-size: 17px;
+    transform: scale(1); 
+}
+
+.invert{
+    filter:invert(1);
+}
+
+/* here start footer styles */
+.footer {
+    padding: 20px 0;
+    text-align: center;
+    margin-top: 0px;
+    box-shadow: 0 -2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 20px;
+}
+
+.footer-section {
+    max-width: 300px;
+    text-align: left;
+}
+
+.footer-section h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.footer-section ul {
+    padding: 0;
+}
+
+.footer-section ul li {
+    list-style: none;
+    margin-bottom: 5px;
+}
+
+.footer-section ul li a {
+    text-decoration: none;
+    color: #333;
+    transition: color 0.3s ease;
+}
+
+.footer-section ul li a:hover {
+    color: #007bff;
+}
+
+.social-icons a {
+    margin: 0 10px;
+}
+
+.social-icons img {
+    width: 24px;
+    height: 24px;
+    transition: transform 0.3s ease;
+}
+
+.social-icons img:hover {
+    transform: scale(1.1);
+}
+
+.footer-bottom {
+    margin-top: 15px;
+    padding: 10px 0;
+    background: #f1f1f1;
+}
+
+/* the end of the footer style */
+

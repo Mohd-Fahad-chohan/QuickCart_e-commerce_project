@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>QuickCart</title>
+	<link rel="stylesheet" href="css/style.css">
+	<link rel="stylesheet" href="css/utility.css">
+	<style>
+		.dropdown-item {
+			margin-left: 9px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="announcement-nav-bar">
+		<div class="marqueeee">
+
+
+
+			<div>🛍️ PRODUCTS STARTING @ JUST ₹29/-</div>
+			<div>🚚 FREE SHIPPING ON ORDERS ABOVE ₹495/-</div>
+			<div>💰 COD AVAILABLE ON ORDERS ABOVE ₹299/-</div>
+			<div>🔄 EASY RETURN POLICY</div>
+
+		</div>
+	</div>
+
+	<header class="fixedheader">
+		<div class="header flex color-white item-center">
+			<div class="logo">
+				<a href="/"><img class="logo-img cursor" src="img/logo.png" alt=""></a>
+			</div>
+			<div class="search">
+			  <form action="search" method="get" class="flex items-center">
+			    <input class="search-box" type="search" name="ch" placeholder="Type and discover amazing finds!" required>
+			    <button class="btn-search cursor" type="submit">
+			      <img src="svg/search.svg" alt="Search">
+			    </button>
+			  </form>
+			</div>
+			
+			<div class="cart-btn btn">
+				<button class="btnn" onclick="window.location.href='/user/cart';"> <img class="invert" src="svg/cart.svg"
+						alt="">Cart [[${countCart}]]</button>
+			</div>
+
+
+
+
+			<div class="login-btn">
+				
+				<th:block th:if="${user != null}">
+					<div class="dropdown">
+						<button class="dropdown-toggle">Hello, [[${user.name}]] ▾</button>
+						<div class="dropdown-menu">
+						
+							<a class="dropdown-item" href="/user/profile">Profile</a>
+							<a class="dropdown-item" th:if="${user.role == 'ROLE_USER'}" 
+							href="/user/user-orders">MyOrders</a>
+							<a class="dropdown-item" href="/logout">Logout</a>
+						</div>
+					</div>
+				</th:block>
+
+				<th:block th:if="${user == null}">
+					<div class="auth-buttons">
+						<button class="signup-btn btnn" onclick="window.location.href='/register';">Sign up</button>
+						<button class="btnn" onclick="window.location.href='/signin';">Login</button>
+
+					</div>
+				</th:block>
+			</div>
+
+		
+		</div>
+	</header>
+
+
+	<section>
+		<div class="product-bar  ">
+
+			<ul class="product-list flex justify-center items-center bg-white p-4">
+				<li class="product-item" th:each="c:${categories}">
+					<a class="product flex flex-col items-center text-center p-4 hover:bg-gray-100 rounded-lg"
+						th:href="@{'/products?category='+${c.name}}">
+						<img class="w-16 h-16 mb-2" th:src="@{'/img/category_img/'+${c.imageName}}" alt="[[${c.name}]]">
+						<span class="text-sm font-medium">[[${c.name}]]</span>
+					</a>
+				</li>
+			</ul>
+
+
+
+		</div>
+	</section>
+
+
+	<!-- <div class="homeimg">
+        <button class="homeimg-btn cursor">
+            <img class="homemainimg"src="https://99wholesale.com/cdn/shop/files/Untitled_design_22.png?v=1736933886&width=1200" alt="">
+        </button>
+    </div> 
+ -->
+	<div class="slideshow-container cursor">
+
+		<div class="slide fade">
+			<img class="slideimg" src="https://99wholesale.com/cdn/shop/files/2.webp?v=1736933063&width=3600"
+				crossorigin="anonymous" alt="">
+		</div>
+		<div class="slide fade">
+			<img class="slideimg"
+				src="https://market99.com/cdn/shop/files/back-to-school-banner.jpg?v=1739697345&width=1920"
+				crossorigin="anonymous" alt="">
+		</div>
+
+		<button class="prev" onclick="changeSlide(-1)">&#10094;</button>
+		<button class="next" onclick="changeSlide(1)">&#10095;</button>
+	</div>
+
+
+
+	<footer class="footer color-white">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h3>About Us</h3>
+				<p>QuickCart is your one-stop online shopping platform offering quality products at affordable prices.
+				</p>
+			</div>
+			<div class="footer-section">
+				<h3>Customer Service</h3>
+				<ul>
+					<li><a href="/contactus">Contact Us</a></li>
+					<li><a href="/faqs">FAQs</a></li>
+					<li><a href="/returnpolicy">Return Policy</a></li>
+					<li><a href="/termsandcondition">Terms & Conditions</a></li>
+					<li><a href="/admin/">Admin Dashboard</a></li>
+				</ul>
+			</div>
+			<div class="footer-section">
+				<h3>Follow Us</h3>
+				<div class="social-icons">
+					<a href="#"><img src="svg/facebook.svg" alt="Facebook"></a>
+					<a href="#"><img src="svg/twitter.svg" alt="Twitter"></a>
+					<a href="#"><img src="svg/instagram.svg" alt="Instagram"></a>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2025 QuickCart. All rights reserved.</p>
+		</div>
+	</footer>
+	<script src="js/homescript.js"></script>
+
+</body>
+
+</html>

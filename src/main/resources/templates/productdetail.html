@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<title>Admin - Product Detail</title>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" />
+	<link rel="stylesheet" href="/css/style.css">
+	<link rel="stylesheet" href="/css/utility.css">
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+			font-family: "Segoe UI", sans-serif;
+			background-color: #f8f9fa;
+		}
+
+		.container {
+			display: flex;
+			flex-wrap: wrap;
+			max-width: 1200px;
+			margin: 2rem auto;
+			background: #fff;
+			border-radius: 10px;
+			box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+			overflow: hidden;
+		}
+
+		.left,
+		.right {
+			flex: 1;
+			padding: 2rem;
+		}
+
+		.img img {
+			width: 100%;
+			max-height: 400px;
+			object-fit: cover;
+			border-radius: 10px;
+		}
+
+		.detail p {
+			margin: 1rem 0;
+			font-size: 1rem;
+			color: #333;
+		}
+
+		.detail .price {
+			font-size: 1.5rem;
+			font-weight: bold;
+			color: #28a745;
+		}
+
+		.detail .price .preprice {
+			text-decoration: line-through;
+			color: #888;
+			margin-left: 0.5rem;
+			font-size: 1rem;
+		}
+
+		.detail .price .disprice {
+			color: #d9534f;
+			margin-left: 0.5rem;
+			font-size: 1rem;
+		}
+
+		.row {
+			display: flex;
+			justify-content: space-between;
+			margin: 2rem 0;
+		}
+
+		.row .col {
+			flex: 1;
+			text-align: center;
+			padding: 1rem;
+		}
+
+		.col i {
+			font-size: 2rem;
+			margin-bottom: 0.5rem;
+		}
+
+		.stock-status {
+			font-weight: bold;
+			color: #28a745;
+		}
+
+		.stock-status.out {
+			color: #d9534f;
+		}
+
+		.btn-cart {
+			display: inline-block;
+			margin-top: 1rem;
+			padding: 0.75rem 1.5rem;
+			background-color: #007bff;
+			color: #fff;
+			text-decoration: none;
+			border-radius: 6px;
+			font-weight: 600;
+			transition: background 0.3s ease;
+		}
+
+		.btn-cart:hover {
+			background-color: #0056b3;
+		}
+
+		@media (max-width: 768px) {
+			.container {
+				flex-direction: column;
+			}
+		}
+
+		.dropdown-item {
+			margin-left: 9px;
+		}
+	</style>
+</head>
+
+<body>
+	<div class="announcement-nav-bar">
+		       <div class="marqueeee">
+		         
+		             
+		          
+		               <div>🛍️ PRODUCTS STARTING @ JUST ₹29/-</div>
+		               <div>🚚 FREE SHIPPING ON ORDERS ABOVE ₹495/-</div>
+		               <div>💰 COD AVAILABLE ON ORDERS ABOVE ₹299/-</div>
+		               <div>🔄 EASY RETURN POLICY</div>
+		         
+		       </div>
+		   </div>
+	<header class="fixedheader">
+		<div class="header flex color-white item-center">
+			<div class="logo">
+				<a href="/"><img class="logo-img cursor" src="/img/logo.png" alt=""></a>
+			</div>
+			<div class="search">
+			  <form action="search" method="get" class="flex items-center">
+			    <input class="search-box" type="search" name="ch" placeholder="Type and discover amazing finds!" required>
+			    <button class="btn-search cursor" type="submit">
+			      <img src="/svg/search.svg" alt="Search">
+			    </button>
+			  </form>
+			</div>
+			<div class="cart-btn btn">
+				<button class="btnn" onclick="window.location.href='/user/cart';"> <img class="invert"
+						src="/svg/cart.svg" alt="">Cart [[${countCart}]]</button>
+			</div>
+
+
+
+
+
+			<div class="login-btn">
+				<th:block th:if="${user != null}">
+					<div class="dropdown">
+						<button class="dropdown-toggle">Hello, [[${user.name}]] ▾</button>
+						<div class="dropdown-menu">
+						
+							<a class="dropdown-item" th:if="${user.role == 'ROLE_USER'}" href="/user/user-orders">My
+								Orders</a>
+							<a class="dropdown-item" href="/logout">Logout</a>
+						</div>
+					</div>
+				</th:block>
+
+				<th:block th:if="${user == null}">
+					<div class="auth-buttons">
+						<button class="signup-btn btnn" onclick="window.location.href='/register';">Sign up</button>
+						<button class="btnn" onclick="window.location.href='/signin';">Login</button>
+
+					</div>
+				</th:block>
+			</div>
+		</div>
+	</header>
+	<div class="container">
+		<div class="left">
+			<div class="img">
+				<img th:src="@{'/img/product_img/' + ${product.image}}" th:alt="${product.title}">
+			</div>
+		</div>
+
+		<div class="right">
+			<div class="detail">
+				<h2>[[${product.title}]]</h2>
+
+				<p class="price">
+					<span th:if="${product.discount==0}">
+						₹[[${product.price}]]
+					</span>
+					<span th:unless="${product.discount==0}">₹[[${product.discountprice.intValue()}]]
+					<span class="preprice">₹[[${product.price.intValue()}]]</span>
+					<span class="disprice">[[${product.discount}]]% off</span>
+					</span>
+				</p>
+
+				<p><strong>Description:</strong><br>[[${product.description}]]</p>
+
+				<p>
+					<strong>Product Detail:</strong><br>
+					<th:block th:if="${product.stock > 0}">
+						<span class="stock-status">Available</span>
+					</th:block>
+					<th:block th:unless="${product.stock > 0}">
+						<span class="stock-status out">Out Of Stock</span>
+					</th:block>
+					<br>
+					<small>Policy: 7 Days Replacement & Return</small>
+				</p>
+
+				<div class="row">
+					<div class="col text-success">
+						<i class="fas fa-money-bill-wave"></i>
+						<p>Cash On Delivery</p>
+					</div>
+					<div class="col text-danger">
+						<i class="fas fa-undo-alt"></i>
+						<p>Return Available</p>
+					</div>
+					<div class="col text-primary">
+						<i class="fas fa-truck-moving"></i>
+						<p>Free Shipping</p>
+					</div>
+				</div>
+
+				<th:block th:if="${product.stock > 0}">
+					<th:block th:if="${user == null}">
+						<a href="/signin" class="btn-cart">Add to Cart</a>
+					</th:block>
+					<th:block th:unless="${user == null}">
+						<a th:href="@{'/user/addCart?pid=' + ${product.id} + '&uid=' + ${user.id}}" class="btn-cart">Add
+							to Cart</a>
+					</th:block>
+				</th:block>
+
+				<th:block th:unless="${product.stock > 0}">
+					<a href="#" class="btn-cart" style="background-color: gray; pointer-events: none;">Out of Stock</a>
+				</th:block>
+			</div>
+		</div>
+	</div>
+	<footer class="footer color-white">
+		<div class="footer-container">
+			<div class="footer-section">
+				<h3>About Us</h3>
+				<p>QuickCart is your one-stop online shopping platform offering quality products at affordable prices.
+				</p>
+			</div>
+			<div class="footer-section">
+				<h3>Customer Service</h3>
+				<ul>
+					<li><a href="/contactus">Contact Us</a></li>
+					<li><a href="/faqs">FAQs</a></li>
+					<li><a href="/returnpolicy">Return Policy</a></li>
+					<li><a href="/termsandcondition">Terms & Conditions</a></li>
+					<li><a href="/admin/">Admin Dashboard</a></li>
+				</ul>
+			</div>
+			<div class="footer-section">
+				<h3>Follow Us</h3>
+				<div class="social-icons">
+					<a href="#"><img src="/svg/facebook.svg" alt="Facebook"></a>
+					<a href="#"><img src="/svg/twitter.svg" alt="Twitter"></a>
+					<a href="#"><img src="/svg/instagram.svg" alt="Instagram"></a>
+				</div>
+			</div>
+		</div>
+		<div class="footer-bottom">
+			<p>&copy; 2025 QuickCart. All rights reserved.</p>
+		</div>
+	</footer>
+</body>
+
+</html>

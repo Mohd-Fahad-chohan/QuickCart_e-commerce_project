@@ -1,0 +1,27 @@
+
+       .container {
+           max-width: 800px;
+           margin: 40px auto 40px auto;
+           background: white;
+           padding: 20px;
+           border-radius: 8px;
+           box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+       }
+       h2 {
+           color: #333;
+       }
+       .faq-item {
+           margin-bottom: 15px;
+           border-bottom: 1px solid #ddd;
+           padding-bottom: 10px;
+       }
+       .question {
+           font-weight: bold;
+           cursor: pointer;
+           color: #007bff;
+       }
+       .answer {
+           display: none;
+           padding-top: 5px;
+           color: #555;
+       }
